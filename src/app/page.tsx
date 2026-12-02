@@ -7,9 +7,9 @@ import {
   CheckCircle2,
   ExternalLink,
   FileSignature,
+  Gavel,
   Scale,
   ShieldCheck,
-  Sparkles,
   Users,
 } from "lucide-react";
 import {
@@ -24,39 +24,43 @@ import { getConstitutionCountries } from "@/lib/constitution-search";
 const PILLARS = [
   {
     href: "/research",
-    title: "Grounded Constitutional AI & Case Law",
-    badge: "6 EAC Constitutions Saved",
+    code: "01 / LEGAL OPINION BENCH",
+    title: "Grounded Constitutional & Statutory AI",
+    badge: "6 EAC Constitutions • 15 Statutes",
     description:
-      "Search and cite exact verbatim Articles from the Constitution of Kenya 2010 and 5 EAC partner Constitutions, plus verified Supreme Court / Court of Appeal holdings.",
+      "Ask any Kenyan or East African legal question and receive a structured Counsel Opinion with verbatim Constitutional Articles, statutory deadlines, forum routing, and step-by-step legal solutions.",
     icon: BookOpen,
-    cta: "Launch Research & Constitutions",
+    cta: "Open Legal Opinion Desk",
   },
   {
     href: "/drafting",
-    title: "AI Document & Pleading Studio",
+    code: "02 / PLEADING & DEED STUDIO",
+    title: "Court Pleading & Compliance Studio",
     badge: "CTS E-Filing Ready",
     description:
-      "Prepare structured Kenyan court pleading skeletons, demand letters, and conveyancing outlines—or audit drafts against Kenyan compliance checks.",
+      "Generate formal Kenyan court pleading skeletons and LSK-style agreements, or audit pasted drafts for Cap. 23 s. 3(3), Cap. 302 LCB consent, Evidence Act s. 106B, and Data Protection compliance.",
     icon: FileSignature,
-    cta: "Open Drafting Studio",
+    cta: "Open Drafting Bench",
   },
   {
     href: "/advocates",
-    title: "Real LSK Roll & Legal Aid Directory",
-    badge: "Official LSK & Legal Aid",
+    code: "03 / STATUTORY ROLL REGISTRY",
+    title: "Official LSK Senior Counsel & Legal Aid",
+    badge: "120 SC Roll • NLAS • FIDA • Kituo",
     description:
-      "Browse the official 120-member LSK Senior Counsel Roll, verified public legal aid bodies (NLAS, Kituo Cha Sheria, FIDA Kenya), or register your verified LSK profile.",
+      "Search the official 120-member Law Society of Kenya Senior Counsel Roll, reach verified statutory & public legal aid offices nationwide, or register a verified LSK Advocate profile.",
     icon: Users,
-    cta: "Open Advocate Directory",
+    cta: "Inspect Official Registry",
   },
   {
     href: "/diary",
-    title: "Case Diary & Judiciary Portal Links",
-    badge: "Causelist & CTS Sync",
+    code: "04 / JUDICIAL DOCKET BOARD",
+    title: "Case Diary & Client Portal",
+    badge: "Causelist & CTS Integrated",
     description:
-      "Manage your firm's real court dates, generate plain-language Client Portal summaries, and jump straight to Judiciary Daily Causelists and eCitizen e-Filing.",
+      "Manage active court dates across all Kenyan court stations, dispatch plain-language Client Portal summaries, and launch Judiciary Daily Causelist & eCitizen CTS portals in one click.",
     icon: CalendarClock,
-    cta: "Open Case Diary",
+    cta: "Open Judicial Docket",
   },
 ];
 
@@ -68,124 +72,135 @@ export default function HomePage() {
   ).length;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12 space-y-12">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10 shadow-sm">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10 space-y-12">
+      {/* Executive National Chambers Hero (Distinct Deep Emerald & Gold Design) */}
+      <section className="relative overflow-hidden rounded-2xl border border-[#14533f] bg-gradient-to-br from-[#082f24] via-[#0d4636] to-[#0f1f28] p-6 sm:p-10 text-white shadow-lg">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Verified Kenyan &amp; East African Legal Intelligence</span>
+            <div className="flex items-center gap-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/wakili-logo-card.jpg"
+                alt="Wakili AI Intelligent Legal Assistant Emblem"
+                width={112}
+                height={84}
+                className="h-20 w-auto rounded-xl border border-white/20 object-cover shadow-md"
+              />
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-200">
+                <Gavel className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Kenya &amp; EAC • Intelligent Legal Assistant</span>
+              </div>
             </div>
 
-            <h1 className="text-3xl font-extrabold tracking-tight text-[var(--foreground)] sm:text-5xl leading-tight">
-              AI legal workspace grounded in{" "}
-              <span className="text-[var(--accent)]">real Constitutions</span> &amp; verified law.
+            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
+              Official AI Legal Chambers for{" "}
+              <span className="text-emerald-300">Advocates</span> &amp; Citizens.
             </h1>
 
-            <p className="max-w-2xl text-base sm:text-lg text-[var(--foreground-muted)]">
-              WakiliAI indexes the complete official Constitutions of Kenya (2010) and all 5 EAC
-              partner states verbatim, connects directly to official LSK &amp; Judiciary portals,
-              and surfaces real verified Senior Counsel and public legal aid institutions.
+            <p className="max-w-2xl text-base sm:text-lg text-emerald-50/85">
+              Built on {totalArticles.toLocaleString()} verbatim Articles from 6 official EAC
+              Constitutions, {KENYA_STATUTES.length} verified Kenyan statutory modules,{" "}
+              {KENYA_PRECEDENTS.length} controlling Superior Court precedents, and the official{" "}
+              {LSK_SENIOR_COUNSEL.length}-member LSK Senior Counsel Roll.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/research"
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[var(--accent-strong)] no-underline"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-sm hover:bg-emerald-400 no-underline"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
-                <span>Research Constitutions &amp; Law</span>
+                <span>Ask Legal Opinion Desk</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/advocates"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-5 py-3 text-sm font-bold text-[var(--foreground)] hover:border-[var(--accent)] no-underline"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20 no-underline"
               >
-                <Users className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                <span>LSK Senior Counsel &amp; Legal Aid</span>
+                <Users className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                <span>LSK Roll &amp; Legal Aid</span>
               </Link>
               <Link
                 href="/drafting"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-bold text-[var(--foreground)] hover:border-[var(--accent)] no-underline"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20 no-underline"
               >
-                <FileSignature className="h-4 w-4 text-[var(--gold)]" aria-hidden="true" />
-                <span>Draft or Audit Document</span>
+                <FileSignature className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+                <span>Drafting Studio</span>
               </Link>
             </div>
           </div>
 
-          {/* Verified Corpus Snapshot */}
-          <div className="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <div className="flex items-center gap-2 font-bold text-sm text-[var(--foreground)]">
-                <Scale className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                <span>Saved Official Legal Corpus</span>
+          {/* Chambers Seal Stats Panel */}
+          <div className="lg:col-span-5 rounded-xl border border-white/15 bg-black/25 p-5 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-white/15 pb-3">
+              <div className="flex items-center gap-2 font-bold text-sm text-white">
+                <Scale className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                <span>Verified Statutory &amp; Roll Index</span>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-200">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                100% Grounded
+                Official Corpus
               </span>
             </div>
 
             <dl className="grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
-                <dt className="text-xs text-[var(--foreground-muted)]">Saved Constitutions</dt>
-                <dd className="mt-1 text-xl font-extrabold text-[var(--foreground)]">
-                  {constitutionCountries.length} EAC States
+              <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+                <dt className="text-xs text-emerald-100/75">EAC Constitutions</dt>
+                <dd className="mt-1 text-xl font-extrabold text-white">
+                  {constitutionCountries.length} States
                 </dd>
-                <p className="text-[11px] text-[var(--foreground-muted)]">
-                  {totalArticles.toLocaleString()} verbatim articles saved
+                <p className="text-[11px] text-emerald-100/75">
+                  {totalArticles.toLocaleString()} verbatim articles
                 </p>
               </div>
-              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
-                <dt className="text-xs text-[var(--foreground-muted)]">LSK Senior Counsel</dt>
-                <dd className="mt-1 text-xl font-extrabold text-[var(--foreground)]">
-                  {LSK_SENIOR_COUNSEL.length} Roll Entries
+              <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+                <dt className="text-xs text-emerald-100/75">LSK Senior Counsel</dt>
+                <dd className="mt-1 text-xl font-extrabold text-white">
+                  {LSK_SENIOR_COUNSEL.length} Roll
                 </dd>
-                <p className="text-[11px] text-[var(--foreground-muted)]">
-                  {activeScCount} living / active on LSK roll
+                <p className="text-[11px] text-emerald-100/75">
+                  {activeScCount} living / active SC
                 </p>
               </div>
-              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
-                <dt className="text-xs text-[var(--foreground-muted)]">Public Legal Aid</dt>
-                <dd className="mt-1 text-xl font-extrabold text-[var(--foreground)]">
+              <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+                <dt className="text-xs text-emerald-100/75">Kenyan Law Modules</dt>
+                <dd className="mt-1 text-xl font-extrabold text-amber-300">
+                  {KENYA_STATUTES.length} Acts
+                </dd>
+                <p className="text-[11px] text-emerald-100/75">
+                  {KENYA_PRECEDENTS.length} verified cases
+                </p>
+              </div>
+              <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+                <dt className="text-xs text-emerald-100/75">Legal Aid Bodies</dt>
+                <dd className="mt-1 text-xl font-extrabold text-emerald-300">
                   {LEGAL_AID_INSTITUTIONS.length} Verified
                 </dd>
-                <p className="text-[11px] text-[var(--foreground-muted)]">
-                  NLAS, Kituo Cha Sheria, FIDA
-                </p>
-              </div>
-              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
-                <dt className="text-xs text-[var(--foreground-muted)]">Statutes &amp; Precedents</dt>
-                <dd className="mt-1 text-xl font-extrabold text-[var(--accent)]">
-                  {KENYA_STATUTES.length} Acts • {KENYA_PRECEDENTS.length} Cases
-                </dd>
-                <p className="text-[11px] text-[var(--foreground-muted)]">
-                  Court limits, deadlines &amp; eKLR
+                <p className="text-[11px] text-emerald-100/75">
+                  NLAS, Kituo, FIDA
                 </p>
               </div>
             </dl>
 
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 text-xs text-[var(--foreground-muted)] flex items-start gap-2.5">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)] mt-0.5" aria-hidden="true" />
+            <div className="rounded-lg border border-amber-300/25 bg-amber-400/10 p-3 text-xs text-amber-100 flex items-start gap-2.5">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-amber-300 mt-0.5" aria-hidden="true" />
               <span>
-                Zero fictional advocates or invented citations. Every constitutional quote comes
-                verbatim from saved official Constitutions.
+                Every constitutional citation is retrieved verbatim from saved official Constitutions,
+                paired with verified Kenyan statutory limits and direct Kenya Law links.
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Four Core Workflows */}
+      {/* Four Distinct Chambers Workspaces */}
       <section aria-labelledby="pillars-heading" className="space-y-5">
-        <div>
-          <h2 id="pillars-heading" className="text-2xl font-bold text-[var(--foreground)]">
-            Workspace &amp; Public Legal Directory
+        <div className="border-b border-[var(--border)] pb-3">
+          <h2 id="pillars-heading" className="text-2xl font-extrabold text-[var(--foreground)]">
+            Practice Modules &amp; Public Registry
           </h2>
           <p className="text-sm text-[var(--foreground-muted)]">
-            Built for Advocates of the High Court of Kenya and citizens seeking verified legal information.
+            Each module is purpose-designed for its legal workflow—from Counsel Opinions to LSK Rolls and Judicial Dockets.
           </p>
         </div>
 
@@ -199,14 +214,19 @@ export default function HomePage() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    <span className="font-mono text-[11px] font-bold tracking-wider text-[var(--gold)]">
+                      {pillar.code}
                     </span>
-                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-1 text-xs font-semibold text-[var(--foreground-muted)]">
+                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--foreground-muted)]">
                       {pillar.badge}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-[var(--foreground)]">{pillar.title}</h3>
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-lg font-bold text-[var(--foreground)]">{pillar.title}</h3>
+                  </div>
                   <p className="text-sm text-[var(--foreground-muted)]">{pillar.description}</p>
                 </div>
 
@@ -230,10 +250,10 @@ export default function HomePage() {
         aria-labelledby="portals-heading"
         className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5"
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 border-b border-[var(--border)] pb-3">
           <Building2 className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
           <h2 id="portals-heading" className="text-xl font-bold text-[var(--foreground)]">
-            Official Kenyan Judiciary, LSK &amp; Kenya Law Portals
+            Direct Official Judiciary, LSK &amp; Kenya Law Portals
           </h2>
         </div>
 

@@ -12,6 +12,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_ITEMS = [
   { href: "/", label: "Overview", icon: Scale },
@@ -103,9 +104,14 @@ export function SiteHeader() {
           href="/"
           className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight no-underline text-[var(--foreground)]"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent)] text-white shadow-sm">
-            <Scale className="h-5 w-5" aria-hidden="true" />
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/wakili-shield.png"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-lg object-cover border border-[var(--border)] shadow-sm"
+          />
           <span>
             Wakili<span className="text-[var(--accent)]">AI</span>
             <span className="ml-2 hidden sm:inline-block rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--foreground-muted)]">
@@ -114,47 +120,50 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="site-nav" aria-label="Primary">
-          <button
-            className="menu-button"
-            type="button"
-            popoverTarget="site-menu"
-            popoverTargetAction="toggle"
-            aria-controls="site-menu"
-            aria-expanded={isOpen}
-          >
-            {isOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            )}
-            <span>Menu</span>
-          </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <nav className="site-nav" aria-label="Primary">
+            <button
+              className="menu-button"
+              type="button"
+              popoverTarget="site-menu"
+              popoverTargetAction="toggle"
+              aria-controls="site-menu"
+              aria-expanded={isOpen}
+            >
+              {isOpen ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>Menu</span>
+            </button>
 
-          <ul id="site-menu" ref={menuRef} className="site-menu">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isCurrent =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+            <ul id="site-menu" ref={menuRef} className="site-menu">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const isCurrent =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
 
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="nav-link"
-                    aria-current={isCurrent ? "page" : undefined}
-                    onClick={closeMenuIfNarrow}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="nav-link"
+                      aria-current={isCurrent ? "page" : undefined}
+                      onClick={closeMenuIfNarrow}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
   );

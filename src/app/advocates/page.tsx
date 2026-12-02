@@ -100,42 +100,44 @@ export default function AdvocatesPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 space-y-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent)]">
-            <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Verified Official Rolls &amp; Public Legal Aid</span>
+      {/* Official Statutory Roll Masthead (Distinct Gold & Registry Ledger Aesthetic) */}
+      <header className="rounded-2xl border-2 border-[var(--gold)]/40 bg-[var(--surface)] px-6 py-5 shadow-sm">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--gold-soft)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--gold)]">
+              <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Official Statutory Roll &amp; Public Legal Aid Registry</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--foreground)]">
+              Law Society of Kenya Rolls &amp; Legal Aid
+            </h1>
+            <p className="max-w-2xl text-xs sm:text-sm text-[var(--foreground-muted)]">
+              120 official Senior Counsel admissions from lsk.or.ke, verified statutory &amp; public
+              legal aid desks, and direct Practising Certificate verification.
+            </p>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[var(--foreground)]">
-            Kenya LSK Advocates &amp; Legal Aid Directory
-          </h1>
-          <p className="max-w-3xl text-sm sm:text-base text-[var(--foreground-muted)]">
-            Contains the official Law Society of Kenya (LSK) Senior Counsel Roll (120 real
-            admissions), verified statutory &amp; public legal aid bodies, and live LSK verification
-            portals.
-          </p>
-        </div>
 
-        <div className="flex flex-wrap gap-2">
-          <a
-            href="https://online.lsk.or.ke/search-advocate"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-bold text-[var(--foreground)] no-underline hover:border-[var(--accent)]"
-          >
-            <ExternalLink className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-            <span>Verify Any Advocate on LSK</span>
-          </a>
-          <button
-            type="button"
-            onClick={() => setRegisterOpen(true)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--accent-strong)] cursor-pointer"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Register LSK Profile</span>
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="https://online.lsk.or.ke/search-advocate"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-sm font-bold text-[var(--foreground)] no-underline hover:border-[var(--accent)]"
+            >
+              <ExternalLink className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+              <span>Verify Any Advocate on LSK</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setRegisterOpen(true)}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--accent-strong)] cursor-pointer"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Register LSK Profile</span>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       {toast && (
         <div

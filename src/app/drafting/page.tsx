@@ -37,9 +37,7 @@ export default function DraftingPage() {
 
   // Review tab state
   const [reviewDocType, setReviewDocType] = useState("Commercial / Sale Agreement");
-  const [reviewText, setReviewText] = useState(
-    `AGREEMENT FOR SALE\nThe Vendor agrees to sell Plot No. 1234 in Kiambu to the Purchaser for KES 5,000,000.\nThe Purchaser shall pay KES 500,000 today and the balance in 60 days.\nSigned by Vendor and Purchaser.`
-  );
+  const [reviewText, setReviewText] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -115,19 +113,23 @@ export default function DraftingPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 space-y-8">
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent)]">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>AI Drafting &amp; Compliance Review Studio</span>
+      {/* Chambers Document Studio Masthead (Distinct Pleading Workbench Design) */}
+      <header className="rounded-2xl border border-slate-700 bg-slate-900 px-6 py-5 text-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-amber-300">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Chambers Document Studio • Pleading &amp; Conveyancing Desk</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Draft Court Pleadings &amp; Statutory Compliance Audit
+            </h1>
+          </div>
+          <span className="rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-200">
+            Judiciary CTS &amp; Cap. 23 / Cap. 302 Checks
+          </span>
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--foreground)]">
-          Draft Pleadings &amp; Audit Contracts
-        </h1>
-        <p className="max-w-3xl text-sm sm:text-base text-[var(--foreground-muted)]">
-          Generate structured Kenyan court pleadings and LSK-style deeds, or run an instant
-          compliance risk audit against Kenyan statutes.
-        </p>
-      </div>
+      </header>
 
       {/* Single-row accessible tabs (modern-web-guidance: tabs) */}
       <div>
@@ -288,6 +290,7 @@ export default function DraftingPage() {
                     minLength={15}
                     aria-describedby="review-text-hint"
                     className="min-h-[12rem]"
+                    placeholder="Paste your actual draft contract, lease, affidavit, or pleading here for Kenyan statutory compliance review..."
                     value={reviewText}
                     onChange={(e) => setReviewText(e.target.value)}
                   />
@@ -382,7 +385,7 @@ export default function DraftingPage() {
                     </div>
                   </div>
 
-                  <pre className="max-h-[440px] overflow-auto whitespace-pre-wrap rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-4 font-mono text-xs leading-relaxed text-[var(--foreground)]">
+                  <pre className="max-h-[460px] overflow-auto whitespace-pre-wrap rounded-lg border-l-4 border-l-[var(--danger)] border border-[var(--border)] bg-[var(--surface-muted)] p-5 font-mono text-xs leading-relaxed text-[var(--foreground)]">
                     {output.documentText}
                   </pre>
                 </div>

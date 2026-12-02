@@ -6,6 +6,7 @@ import {
   searchStatutes,
   type ForumAndLimitationAdvisory,
 } from "@/lib/legal-knowledge";
+import { buildGroundedLegalSolutionMarkdown } from "@/lib/legal-solution-builder";
 import type {
   ConstitutionArticle,
   CourtLevel,
@@ -137,11 +138,19 @@ function matchPrecedents(query: string, courtFilter?: CourtLevel | "All"): Legal
 export async function runLegalResearch(req: ResearchRequest): Promise<ResearchResult> {
   const t0 = performance.now();
   const country = req.country ?? "Kenya";
-  const matchedArticles = searchConstitutions({
+  let matchedArticles = searchConstitutions({
     query: req.query,
     country,
     limit: 5,
   });
+  // Ensure every legal query always surfaces core constitutional enforcement & fair-hearing anchors if sparse
+  if (matchedArticles.length === 0) {
+    matchedArticles = searchConstitutions({
+      query: "Article 22 Article 48 Article 50 Article 159",
+      country,
+      limit: 4,
+    });
+  }
   const matchedStatutes = searchStatutes({
     query: req.query,
     limit: 4,
@@ -183,11 +192,11 @@ export async function runLegalResearch(req: ResearchRequest): Promise<ResearchRe
     ? `Forum: ${forumAdvisory.recommendedForum}\nLimitation: ${forumAdvisory.limitationPeriod}\nPre-Action: ${forumAdvisory.preActionRequirements.join(" ")}`
     : "None computed.";
 
-  const systemPrompt = `You are WakiliAI, an authoritative Kenyan & East African legal research assistant.
-STRICT ACCURACY RULES:
-1. Ground your answer ONLY in the retrieved verbatim Constitutional Articles, verified Kenyan Statutory rules, Forum/Limitation rules, and verified eKLR/KESC citations supplied below.
-2. NEVER invent case citations, petition numbers, statutory section numbers, or fees. If something is outside the verified context, advise Counsel to confirm it on Kenya Law (https://new.kenyalaw.org).
-3. Structure the response clearly with headings: "### Grounded Constitutional & Statutory Law", "### Jurisdiction, Deadlines & Case Law Analysis", and "### Actionable Next Steps".`;
+  const systemPrompt = `You are WakiliAI, a senior Kenyan & East African Advocate providing a complete, practical legal solution grounded in the saved Constitutions and Kenyan statutory law.
+STRICT RULES:
+1. Answer the user's specific legal question directly and give a clear step-by-step Legal Solution (forum, pre-action notice, limitation period, evidence/s. 106B, reliefs sought).
+2. Quote and cite ONLY the verbatim Constitutional Articles, verified Kenyan statutory rules, and verified eKLR/KESC citations provided below—never invent citations or section numbers.
+3. Structure clearly: "### 1. Legal Solution & Direct Conclusion", "### 2. Constitutional & Statutory Authority", "### 3. Step-by-Step Action Plan & Remedies", and "### 4. Procedural Risks & Verification".`;
 
   const userPrompt = `Country / Constitution Scope: ${country}
 Court Filter: ${req.courtFilter ?? "All"}
@@ -247,71 +256,32 @@ ${precedentContext}`;
     };
   }
 
-  // Deterministic grounded RAG synthesis
-  const sections: string[] = [];
-
-  if (forumAdvisory) {
-    sections.push(
-      `### Forum, Pecuniary Jurisdiction & Limitation Advisory\n- **Recommended Court / Forum:** ${forumAdvisory.recommendedForum}\n- **Pecuniary / Jurisdictional Rule:** ${forumAdvisory.pecuniaryRule}\n- **Limitation Period:** ${forumAdvisory.limitationPeriod}${
-        forumAdvisory.preActionRequirements.length > 0
-          ? `\n- **Pre-Action Requirements:** ${forumAdvisory.preActionRequirements.join(" ")}`
-          : ""
-      }`
-    );
-  }
-
-  if (matchedStatutes.length > 0) {
-    sections.push(
-      `### Applicable Kenyan Statutes & Practical Rules\n${matchedStatutes
-        .map(
-          (s) =>
-            `- **${s.actTitle}** (${s.citation}):\n  ${s.practicalRules.join(" ")}`
-        )
-        .join("\n\n")}`
-    );
-  }
-
-  if (matchedArticles.length > 0) {
-    sections.push(
-      `### Verbatim Constitutional Provisions (${country === "All" ? "EAC Corpus" : country})\n${matchedArticles
-        .map(
-          (a) =>
-            `- **${a.country} — ${a.article}** (${a.chapter}):\n  ${a.text.split("\n").slice(0, 4).join(" ")}`
-        )
-        .join("\n\n")}`
-    );
-  }
-
-  if (matchedPrecedents.length > 0) {
-    sections.push(
-      `### Verified Controlling Case Law\n${matchedPrecedents
-        .map((p) => `- **${p.caseName}** (${p.citation}): ${p.holding}`)
-        .join("\n\n")}`
-    );
-  }
-
-  if (sections.length === 0) {
-    sections.push(
-      `### Direct Search Guidance\n- No exact local entry matched those specific terms. Try including a Kenyan legal topic (e.g., *limitation, unfair termination, land notice, electronic evidence 106B, judicial review, Small Claims Court, succession*) or an Article number (e.g., *Article 47*), or open the direct **Kenya Law** search link below.`
-    );
-  }
+  // Deep Grounded Legal Solution synthesis anchored in saved Constitutions, Statutes, Forum & Precedents
+  const answerMarkdown = buildGroundedLegalSolutionMarkdown({
+    query: req.query,
+    country,
+    matchedArticles,
+    matchedStatutes,
+    matchedPrecedents,
+    forumAdvisory,
+  });
 
   return {
     mode: "grounded-legal-rag",
     searchLatencyMs,
-    answerMarkdown: sections.join("\n\n"),
+    answerMarkdown,
     matchedArticles,
     matchedStatutes,
     matchedPrecedents,
     forumAdvisory,
     kenyaLawSearchUrl,
     proceduralChecklist: [
-      "Review the verbatim Constitutional Articles, Statutes, and Forum Limits below.",
-      "Verify full Act text and latest High Court/Appellate decisions on Kenya Law (new.kenyalaw.org).",
-      "Prepare paginated PDF/A filings on Judiciary eCitizen CTS (judiciary.ecitizen.go.ke).",
+      "Verify verbatim Constitutional Articles and statutory deadlines listed in Sections 2 and 3.",
+      "Confirm full Acts of Parliament and latest eKLR decisions on Kenya Law (new.kenyalaw.org).",
+      "Prepare OCR-searchable PDF/A bundles for filing via Judiciary eCitizen CTS (judiciary.ecitizen.go.ke).",
     ],
     disclaimer:
-      "Fast Grounded Legal RAG (built-in index). Add GEMINI_API_KEY or OPENAI_API_KEY in .env.local for live natural-language legal drafting & synthesis on top of these verified authorities.",
+      "Grounded Legal Solution Engine anchored in saved official EAC Constitutions, verified Kenyan statutory rules, and verified eKLR/KESC holdings. Confirm case-specific facts and latest updates on new.kenyalaw.org before filing.",
   };
 }
 

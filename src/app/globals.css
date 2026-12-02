@@ -1,39 +1,162 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f7f3;
-  --surface: #ffffff;
-  --surface-muted: #f1efe8;
-  --foreground: #111827;
-  --foreground-muted: #4b5563;
-  --border: #d6d3c9;
-  --accent: #0f6b52;
-  --accent-strong: #094c3a;
-  --accent-soft: #e6f4ef;
-  --gold: #a16207;
-  --gold-soft: #fef3c7;
-  --danger: #b91c1c;
-  --danger-soft: #fee2e2;
-  --success: #15803d;
+  color-scheme: light dark;
+  --background-light: #f8f7f3;
+  --background-dark: #0b1116;
+  --surface-light: #ffffff;
+  --surface-dark: #111a22;
+  --surface-muted-light: #f1efe8;
+  --surface-muted-dark: #18232d;
+  --foreground-light: #111827;
+  --foreground-dark: #f3f4f6;
+  --foreground-muted-light: #4b5563;
+  --foreground-muted-dark: #9ca3af;
+  --border-light: #d6d3c9;
+  --border-dark: #263544;
+  --accent-light: #0f6b52;
+  --accent-dark: #34d399;
+  --accent-strong-light: #094c3a;
+  --accent-strong-dark: #10b981;
+  --accent-soft-light: #e6f4ef;
+  --accent-soft-dark: #0c2f26;
+  --gold-light: #a16207;
+  --gold-dark: #fbbf24;
+  --gold-soft-light: #fef3c7;
+  --gold-soft-dark: #3b2a06;
+  --danger-light: #b91c1c;
+  --danger-dark: #f87171;
+  --danger-soft-light: #fee2e2;
+  --danger-soft-dark: #3f1515;
+  --success-light: #15803d;
+  --success-dark: #4ade80;
+
+  --background: var(--background-light);
+  --surface: var(--surface-light);
+  --surface-muted: var(--surface-muted-light);
+  --foreground: var(--foreground-light);
+  --foreground-muted: var(--foreground-muted-light);
+  --border: var(--border-light);
+  --accent: var(--accent-light);
+  --accent-strong: var(--accent-strong-light);
+  --accent-soft: var(--accent-soft-light);
+  --gold: var(--gold-light);
+  --gold-soft: var(--gold-soft-light);
+  --danger: var(--danger-light);
+  --danger-soft: var(--danger-soft-light);
+  --success: var(--success-light);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b1116;
-    --surface: #111a22;
-    --surface-muted: #18232d;
-    --foreground: #f3f4f6;
-    --foreground-muted: #9ca3af;
-    --border: #263544;
-    --accent: #34d399;
-    --accent-strong: #10b981;
-    --accent-soft: #0c2f26;
-    --gold: #fbbf24;
-    --gold-soft: #3b2a06;
-    --danger: #f87171;
-    --danger-soft: #3f1515;
-    --success: #4ade80;
+    --background: var(--background-dark);
+    --surface: var(--surface-dark);
+    --surface-muted: var(--surface-muted-dark);
+    --foreground: var(--foreground-dark);
+    --foreground-muted: var(--foreground-muted-dark);
+    --border: var(--border-dark);
+    --accent: var(--accent-dark);
+    --accent-strong: var(--accent-strong-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --gold: var(--gold-dark);
+    --gold-soft: var(--gold-soft-dark);
+    --danger: var(--danger-dark);
+    --danger-soft: var(--danger-soft-dark);
+    --success: var(--success-dark);
   }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --background: var(--background-light);
+  --surface: var(--surface-light);
+  --surface-muted: var(--surface-muted-light);
+  --foreground: var(--foreground-light);
+  --foreground-muted: var(--foreground-muted-light);
+  --border: var(--border-light);
+  --accent: var(--accent-light);
+  --accent-strong: var(--accent-strong-light);
+  --accent-soft: var(--accent-soft-light);
+  --gold: var(--gold-light);
+  --gold-soft: var(--gold-soft-light);
+  --danger: var(--danger-light);
+  --danger-soft: var(--danger-soft-light);
+  --success: var(--success-light);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --background: var(--background-dark);
+  --surface: var(--surface-dark);
+  --surface-muted: var(--surface-muted-dark);
+  --foreground: var(--foreground-dark);
+  --foreground-muted: var(--foreground-muted-dark);
+  --border: var(--border-dark);
+  --accent: var(--accent-dark);
+  --accent-strong: var(--accent-strong-dark);
+  --accent-soft: var(--accent-soft-dark);
+  --gold: var(--gold-dark);
+  --gold-soft: var(--gold-soft-dark);
+  --danger: var(--danger-dark);
+  --danger-soft: var(--danger-soft-dark);
+  --success: var(--success-dark);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --background: light-dark(var(--background-light), var(--background-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+    --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
+    --foreground-muted: light-dark(var(--foreground-muted-light), var(--foreground-muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-strong: light-dark(var(--accent-strong-light), var(--accent-strong-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --gold: light-dark(var(--gold-light), var(--gold-dark));
+    --gold-soft: light-dark(var(--gold-soft-light), var(--gold-soft-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+  }
+}
+
+/* Theme toggle button shows the target option matching current scheme */
+.theme-icon-light {
+  display: none;
+}
+
+.theme-icon-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-dark {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-light {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-dark {
+  display: inline-flex;
+}
+
+.mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @theme inline {
@@ -44,9 +167,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
-html {
-  color-scheme: light dark;
-}
+/* html color-scheme is controlled on :root above */
 
 body {
   background: var(--background);

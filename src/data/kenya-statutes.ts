@@ -229,4 +229,83 @@ export const KENYA_STATUTES: KenyanStatuteEntry[] = [
     synonyms: ["eac", "eacj", "arusha", "uganda", "tanzania", "rwanda", "burundi", "south sudan", "cross-border", "treaty", "customs"],
     kenyaLawSearchUrl: "https://new.kenyalaw.org/search/?q=East+African+Court+of+Justice+Article+30",
   },
+  {
+    id: "stat-children-matrimonial",
+    actTitle: "Children Act, 2022 & Matrimonial Property Act, 2013",
+    citation: "Children Act 2022 (ss. 8, 30, 32); Matrimonial Property Act 2013 (ss. 2, 7, 9)",
+    category: "Succession & Family",
+    keySections: [
+      "Children Act s. 8 (Best Interests of the Child Paramount)",
+      "Children Act ss. 30 & 32 (Equal Parental Responsibility)",
+      "Matrimonial Property Act ss. 2, 7, 9 (Monetary & Non-Monetary Contribution)",
+    ],
+    summary:
+      "Governs child custody, maintenance, parental responsibility, and division of matrimonial property upon dissolution of marriage in Kenya.",
+    practicalRules: [
+      "Best interests of the child are the primary and paramount consideration in all matters concerning a child (Children Act s. 8; Constitution Art. 53).",
+      "Both parents hold equal parental responsibility regardless of marital status or separation (Children Act ss. 30 & 32); duties may be formalized via a Parental Responsibility Agreement.",
+      "Under Matrimonial Property Act s. 7, ownership vests according to contribution; under ss. 2 & 9, contribution expressly includes non-monetary input (domestic work, home management, child care, companionship, family business/farm work).",
+    ],
+    deadlinesOrThresholds: ["Equal Parental Responsibility (ss. 30, 32)", "Non-Monetary Contribution Recognized (ss. 2, 7, 9)"],
+    synonyms: ["divorce", "custody", "child", "children", "maintenance", "upkeep", "parent", "marriage", "matrimonial", "spouse", "wife", "husband", "alimony"],
+    kenyaLawSearchUrl: "https://new.kenyalaw.org/search/?q=Children+Act+2022+Matrimonial+Property+Act",
+  },
+  {
+    id: "stat-cap301-bprt",
+    actTitle: "Landlord and Tenant (Shops, Hotels and Catering Establishments) Act",
+    citation: "Cap. 301, Sections 2, 4, 6, 7 & 12 (BPRT)",
+    category: "Land & Conveyancing",
+    keySections: [
+      "Section 2 (Controlled Tenancy <= 5 Years or Oral)",
+      "Section 4(4) (Mandatory 2-Month Form A Notice)",
+      "Sections 6 & 12 (Reference to Business Premises Rent Tribunal)",
+    ],
+    summary:
+      "Protects commercial tenants in controlled tenancies (unwritten or <= 5 years or with <5-year break clause) from arbitrary lockouts, rent hikes, or unilateral eviction.",
+    practicalRules: [
+      "A landlord cannot terminate a controlled tenancy or alter terms/rent without issuing statutory Form A giving at least 2 months' notice grounded on s. 7 grounds.",
+      "The tenant has 1 month to notify disagreement and file a Reference at the Business Premises Rent Tribunal (BPRT), which automatically suspends the notice pending Tribunal determination.",
+      "Self-help lockouts or unlawful distress outside statutory procedure expose landlords to Tribunal injunctions and damages.",
+    ],
+    deadlinesOrThresholds: ["2 months Form A notice (s. 4(4))", "1 month tenant response", "BPRT Reference suspends notice"],
+    synonyms: ["rent", "tenant", "landlord", "shop", "commercial lease", "lockout", "evict", "bprt", "controlled tenancy", "business premises"],
+    kenyaLawSearchUrl: "https://new.kenyalaw.org/search/?q=Cap+301+Business+Premises+Rent+Tribunal",
+  },
+  {
+    id: "stat-insolvency-2015",
+    actTitle: "Insolvency Act, 2015",
+    citation: "Act No. 18 of 2015, Section 384(1)(a)",
+    category: "Courts & Jurisdiction",
+    keySections: ["Section 384(1)(a) (KES 100,000 Debt Threshold & 21-Day Statutory Demand)"],
+    summary:
+      "Governs corporate rescue, administration, liquidation, and individual bankruptcy in Kenya, including statutory demands for unpaid corporate debts.",
+    practicalRules: [
+      "If a company owes a liquidated sum of KES 100,000 or more, a creditor may serve a formal Statutory Demand at the company's registered office (s. 384(1)(a)).",
+      "The company has 21 days from service to pay, secure, or compound the debt (or apply to set aside a disputed debt); otherwise it is deemed unable to pay its debts for liquidation proceedings.",
+    ],
+    deadlinesOrThresholds: ["Min KES 100,000 debt", "21 days statutory demand window"],
+    synonyms: ["insolvency", "winding up", "liquidation", "bankruptcy", "statutory demand", "company debt", "creditor", "21 days"],
+    kenyaLawSearchUrl: "https://new.kenyalaw.org/search/?q=Insolvency+Act+2015+384",
+  },
+  {
+    id: "stat-cpc-bail",
+    actTitle: "Criminal Procedure Code (Cap. 75) & Constitutional Bail Rights",
+    citation: "Cap. 75; Constitution of Kenya 2010, Articles 49 & 50",
+    category: "Evidence & Procedure",
+    keySections: [
+      "Constitution Art. 49(1)(f) (24-Hour Production in Court)",
+      "Constitution Art. 49(1)(h) (Right to Bail/Bond Unless Compelling Reasons)",
+      "Constitution Art. 49(2) (No Remand for <= 6-Month / Fine-Only Offences)",
+    ],
+    summary:
+      "Regulates arrest, police cash bail, court bond terms, plea taking, trial safeguards, and sentencing in Kenyan criminal proceedings.",
+    practicalRules: [
+      "An arrested person must be brought before court as soon as reasonably possible, and not later than 24 hours after arrest (or end of next court day if weekend/holiday) (Art. 49(1)(f)).",
+      "Every accused/arrested person has a constitutional right to reasonable bail or bond pending charge or trial unless the prosecution proves compelling reasons (Art. 49(1)(h)).",
+      "A person shall NOT be remanded in custody for an offence punishable by fine only or imprisonment of not more than 6 months (Art. 49(2)).",
+    ],
+    deadlinesOrThresholds: ["24-hour court production", "Bail as constitutional right (Art. 49(1)(h))", "No remand for <= 6m / fine-only offences"],
+    synonyms: ["arrest", "police", "bail", "bond", "remand", "criminal", "charge", "offence", "custody", "detention", "plea", "murder", "theft", "fraud"],
+    kenyaLawSearchUrl: "https://new.kenyalaw.org/search/?q=Criminal+Procedure+Code+Cap+75",
+  },
 ];

@@ -6,7 +6,11 @@ export type ClaimCategory =
   | "defamation"
   | "employment"
   | "land"
+  | "commercial-tenancy"
+  | "insolvency"
+  | "criminal-bail"
   | "judicial-review"
+  | "family-children"
   | "succession"
   | "eacj";
 
@@ -133,6 +137,68 @@ export function computeForumAndLimitation(input: {
     };
   }
 
+  if (claimCategory === "commercial-tenancy") {
+    return {
+      recommendedForum: "Business Premises Rent Tribunal (BPRT) — Cap. 301",
+      pecuniaryRule:
+        "BPRT has specialized jurisdiction over controlled commercial tenancies (unwritten or <= 5 years or with <5-year termination clause).",
+      limitationPeriod:
+        "Tenant must file a Reference at BPRT before the 2-month Form A notice takes effect (typically within 1 month of notice receipt).",
+      preActionRequirements: [
+        "Landlord must serve statutory Form A giving at least 2 months' notice on s. 7 grounds (Cap. 301 s. 4(4)).",
+        "Filing a BPRT Reference automatically suspends the notice pending Tribunal determination.",
+        "Arbitrary lockouts or unlawful distress can be restrained by urgent BPRT injunction.",
+      ],
+      statutoryBasis: "Landlord and Tenant (Shops, Hotels and Catering Establishments) Act (Cap. 301, ss. 2, 4, 6, 7, 12)",
+    };
+  }
+
+  if (claimCategory === "insolvency") {
+    return {
+      recommendedForum: "High Court of Kenya (Commercial & Tax Division — Insolvency Cause)",
+      pecuniaryRule:
+        "Liquidated corporate debt of KES 100,000 or more qualifies for a Statutory Demand under Insolvency Act s. 384(1)(a).",
+      limitationPeriod:
+        "21 days from service of Statutory Demand at the company's registered office before filing a liquidation petition (plus underlying 6-year Cap. 22 contract limit).",
+      preActionRequirements: [
+        "Ensure the debt is genuinely liquidated and not subject to a bona fide dispute before serving a Statutory Demand.",
+        "Serve the Statutory Demand formally at the debtor company's registered office.",
+      ],
+      statutoryBasis: "Insolvency Act, 2015 (s. 384(1)(a)); Limitation of Actions Act (Cap. 22)",
+    };
+  }
+
+  if (claimCategory === "criminal-bail") {
+    return {
+      recommendedForum:
+        "Magistrates' Court / High Court (Criminal Division) — Urgent Bail / Bond or Habeas Corpus",
+      pecuniaryRule:
+        "Constitutional right to reasonable bail/bond pending charge or trial unless prosecution shows compelling reasons (Art. 49(1)(h)).",
+      limitationPeriod:
+        "Police must produce an arrested person in court within 24 hours (or end of next court day) under Art. 49(1)(f). No remand for offences punishable by fine only or <= 6 months imprisonment (Art. 49(2)).",
+      preActionRequirements: [
+        "Demand police cash bail at the station or apply for court bond at plea taking.",
+        "If held beyond 24 hours without court production, file urgent High Court Habeas Corpus / Constitutional application under Arts. 22, 23 & 49.",
+      ],
+      statutoryBasis: "Constitution of Kenya 2010 (Arts. 22, 23, 49, 50); Criminal Procedure Code (Cap. 75)",
+    };
+  }
+
+  if (claimCategory === "family-children") {
+    return {
+      recommendedForum: "Children's Court / Magistrates' Court / High Court (Family Division)",
+      pecuniaryRule:
+        "Children's Court handles custody, maintenance, and Parental Responsibility Agreements; High Court/Magistrate handles divorce & matrimonial property division.",
+      limitationPeriod:
+        "Child maintenance & custody orders remain actionable throughout minority in the child's best interests (Children Act 2022 s. 8); matrimonial property claims follow dissolution.",
+      preActionRequirements: [
+        "Apply the paramount best-interests test (Children Act 2022 s. 8) and equal parental responsibility (ss. 30 & 32).",
+        "Document both monetary and non-monetary contribution (domestic work, child care, family business/farm work) under Matrimonial Property Act 2013 ss. 2, 7 & 9.",
+      ],
+      statutoryBasis: "Constitution Art. 45 & 53; Children Act 2022 (ss. 8, 30, 32); Matrimonial Property Act 2013 (ss. 2, 7, 9)",
+    };
+  }
+
   if (claimCategory === "succession") {
     return {
       recommendedForum:
@@ -227,9 +293,17 @@ export function detectQueryAdvisory(query: string): ForumAndLimitationAdvisory |
 
   let category: ClaimCategory | null = null;
   if (/\b(eacj|east african court|arusha|eac treaty)\b/i.test(q)) category = "eacj";
+  else if (/\b(bail|bond|arrest|arrested|police|remand|custody|criminal|charge|murder|robbery|theft|fraud)\b/i.test(q))
+    category = "criminal-bail";
+  else if (/\b(bprt|controlled tenancy|shop|commercial lease|landlord|tenant|lockout|rent)\b/i.test(q))
+    category = "commercial-tenancy";
+  else if (/\b(insolvency|liquidation|winding up|statutory demand|bankrupt)\b/i.test(q))
+    category = "insolvency";
+  else if (/\b(child|children|custody|maintenance|divorce|marriage|matrimonial|parental|spouse)\b/i.test(q))
+    category = "family-children";
   else if (/\b(employ|terminat|dismiss|fired|sacked|salary|elrc|redundan)\b/i.test(q))
     category = "employment";
-  else if (/\b(judicial review|certiorari|mandamus|prohibition|exhaustion|faaa|administrative)\b/i.test(q))
+  else if (/\b(judicial review|certiorari|mandamus|prohibition|exhaustion|faaa|administrative|license|tender)\b/i.test(q))
     category = "judicial-review";
   else if (/\b(land|shamba|title|evict|auction|mortgage|charge|lcb|conveyanc|elc)\b/i.test(q))
     category = "land";

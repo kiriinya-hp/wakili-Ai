@@ -81,30 +81,56 @@ export default function DiaryPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 space-y-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent)]">
-            <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Advocate Case Diary, Client Portal &amp; Official Judiciary Links</span>
+      {/* Judicial Docket & Causelist Command Header (Distinct Operational Board Design) */}
+      <header className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm space-y-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+              <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Judicial Docket &amp; Causelist Board</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--foreground)]">
+              Case Diary, Hearing Reminders &amp; Client Portal
+            </h1>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[var(--foreground)]">
-            Case Diary &amp; Judiciary Causelist
-          </h1>
-          <p className="max-w-2xl text-sm sm:text-base text-[var(--foreground-muted)]">
-            Track your firm&apos;s actual court dates locally with zero sample filler, and jump
-            directly to Kenya Judiciary&apos;s live Daily Causelist and eCitizen e-Filing CTS.
-          </p>
+
+          <button
+            type="button"
+            onClick={() => setAddOpen(true)}
+            className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-white hover:bg-[var(--accent-strong)] cursor-pointer"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Add Real Matter</span>
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setAddOpen(true)}
-          className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-white hover:bg-[var(--accent-strong)] cursor-pointer"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>Add Real Matter</span>
-        </button>
-      </div>
+        <dl className="grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-4 sm:grid-cols-4 text-sm">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+            <dt className="text-xs text-[var(--foreground-muted)]">Tracked Matters</dt>
+            <dd className="mt-0.5 text-xl font-extrabold text-[var(--foreground)]">
+              {cases.length}
+            </dd>
+          </div>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+            <dt className="text-xs text-[var(--foreground-muted)]">Portal Live</dt>
+            <dd className="mt-0.5 text-xl font-extrabold text-[var(--accent)]">
+              {sharedCases.length}
+            </dd>
+          </div>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+            <dt className="text-xs text-[var(--foreground-muted)]">Next Court Date</dt>
+            <dd className="mt-0.5 text-sm font-bold text-[var(--foreground)]">
+              {cases[0]?.nextDate || "None scheduled"}
+            </dd>
+          </div>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+            <dt className="text-xs text-[var(--foreground-muted)]">CTS Sync</dt>
+            <dd className="mt-0.5 text-sm font-bold text-[var(--accent)]">
+              Judiciary Links Ready
+            </dd>
+          </div>
+        </dl>
+      </header>
 
       {/* Live Official Judiciary Portals */}
       <div className="grid gap-4 sm:grid-cols-2">

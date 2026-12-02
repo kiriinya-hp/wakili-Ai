@@ -3,7 +3,7 @@ import { ShieldCheck } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-[var(--border)] bg-[var(--surface)]">
+    <footer className="mt-auto border-t border-[var(--border)] bg-[var(--surface)] pb-20 md:pb-0">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
